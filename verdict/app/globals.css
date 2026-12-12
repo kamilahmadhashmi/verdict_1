@@ -1,0 +1,165 @@
+/* Hallmark · genre: modern-minimal · shape: app screen · posture: restrained */
+@import "tailwindcss";
+
+:root {
+  --canvas: #080809;
+  --surface: #131417;
+  --surface-subtle: #1b1d22;
+  --ink: #f2efe9;
+  --ink-secondary: #a6a198;
+  --ink-tertiary: #6e6a63;
+  --hairline: rgba(242, 239, 233, 0.09);
+  --hairline-strong: rgba(242, 239, 233, 0.18);
+  --accent: #d97736;
+  --accent-hover: #e88b4d;
+  --ok-bg: #0f261a;
+  --ok-border: #235339;
+  --ok-ink: #34d399;
+  --warn-bg: #271c0c;
+  --warn-border: #5c4016;
+  --warn-ink: #fbbf24;
+  --err-bg: #2b1215;
+  --err-border: #63242a;
+  --err-ink: #f87171;
+  --radius-outer: 24px;
+  --radius-inner: 16px;
+  --radius-control: 12px;
+}
+
+@theme inline {
+  --color-background: var(--canvas);
+  --color-foreground: var(--ink);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-tertiary: var(--ink-tertiary);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-ok-bg: var(--ok-bg);
+  --color-ok-border: var(--ok-border);
+  --color-ok-ink: var(--ok-ink);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-border: var(--warn-border);
+  --color-warn-ink: var(--warn-ink);
+  --color-err-bg: var(--err-bg);
+  --color-err-border: var(--err-border);
+  --color-err-ink: var(--err-ink);
+  --font-display: var(--font-display);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+html,
+body {
+  overflow-x: clip;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.squircle-outer {
+  border-radius: var(--radius-outer);
+  corner-shape: squircle;
+}
+
+.squircle-inner {
+  border-radius: var(--radius-inner);
+  corner-shape: squircle;
+}
+
+.squircle-control {
+  border-radius: var(--radius-control);
+  corner-shape: squircle;
+}
+
+@keyframes shimmerSweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    var(--ink-secondary) 0%,
+    var(--ink) 50%,
+    var(--ink-secondary) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerSweep 2.2s linear infinite;
+}
+
+.organic-shimmer {
+  background: linear-gradient(
+    110deg,
+    var(--surface) 25%,
+    var(--surface-subtle) 45%,
+    var(--surface) 65%
+  );
+  background-size: 220% 100%;
+  animation: shimmerSweep 1.8s ease-in-out infinite;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 60;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  background: var(--ink);
+  color: var(--canvas);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .shimmer-text {
+    background: none;
+    color: var(--ink);
+    animation: none;
+  }
+}

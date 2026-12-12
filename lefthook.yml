@@ -1,0 +1,19 @@
+pre-commit:
+  parallel: true
+  commands:
+    gitleaks:
+      run: gitleaks protect --staged --no-banner
+    jscpd:
+      run: jscpd --silent --threshold 5 .
+    ruff-check:
+      glob: "*.py"
+      run: ruff check {staged_files}
+    ruff-format:
+      glob: "*.py"
+      run: ruff format --check {staged_files}
+    actionlint:
+      glob: ".github/workflows/*.{yml,yaml}"
+      run: actionlint {staged_files}
+    antislop:
+      glob: "verdict/{app,components}/**/*.{ts,tsx,css}"
+      run: node verdict/scripts/antislop/run-antislop.mjs
